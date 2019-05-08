@@ -20,7 +20,7 @@ The “Swift Language Version” (SWIFT_VERSION) build setting must be set to a 
 ```
 [!] Unable to determine Swift version for the following pods:
 
-- `image_downloader` does not specify a Swift version and none of the targets (`Runner`) integrating it have the `SWIFT_VERSION` attribute set. Please contact the author or set the `SWIFT_VERSION` attribute in at least one of the targets that integrate this pod.
+- `image_downloader` does not specify a Swift version and none of the targets (`Runner`) integrating it has the `SWIFT_VERSION` attribute set. Please contact the author or set the `SWIFT_VERSION` attribute in at least one of the targets that integrate this pod.
 ```
        
 This problem is on the flutter side, so all plugins created with swift have the same problem. https://github.com/flutter/flutter/issues/25676#issuecomment-449543241
@@ -44,13 +44,10 @@ target 'Runner' do
   use_frameworks!
 ```
 
-Basically this is just OK, but if it doesn't work it's better to do the following
+Basically, this is just OK, but if it doesn't work it's better to do the following
 
 3. Execute ```flutter clean``` 
 4. Go to your ios folder, delete ```Podfile.lock``` and ```Pods``` folder and then execute ```pod install --repo-update```
-
-I made a working sample so please refer to it.
-https://github.com/ko2ic/sample_image_downloder_objc
 
 ## ```'flutter_google_ad_manager/flutter_google_ad_manager-Swift.h' file not found```, though AppDelegate is Swift
 
@@ -83,4 +80,3 @@ error: resource android:attr/ttcIndex not found.
 ```
   
 Please update your app's version on ```build.gradle```.
-
